@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to Task Manager</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background-color: #f4f7fa;
+            line-height: 1.6;
+        }
+
+        .email-wrapper {
+            width: 100%;
+            padding: 40px 0;
+        }
+
+        .email-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .email-header {
+            padding: 40px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .email-header h1 {
+            color: #ffffff;
+            font-size: 28px;
+            font-weight: 600;
+        }
+
+        .email-body {
+            padding: 40px;
+        }
+
+        .greeting {
+            font-size: 24px;
+            font-weight: 600;
+            color: #333333;
+            margin-bottom: 20px;
+        }
+
+        .message {
+            color: #666666;
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+
+        .features-list {
+            margin-bottom: 30px;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: 6px;
+            margin-bottom: 10px;
+        }
+
+        .feature-number {
+            width: 32px;
+            height: 32px;
+            background-color: #667eea;
+            border-radius: 50%;
+            color: #ffffff;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .feature-content {
+            margin-left: 15px;
+        }
+
+        .feature-title {
+            font-weight: 600;
+            color: #333333;
+        }
+
+        .feature-description {
+            color: #666666;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+
+        .cta-container {
+            text-align: center;
+            padding-top: 10px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 14px 40px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #ffffff;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        .email-footer {
+            padding: 30px 40px;
+            background-color: #f8f9fa;
+            text-align: center;
+        }
+
+        .footer-text {
+            color: #999999;
+            font-size: 13px;
+            margin-bottom: 10px;
+        }
+
+        .footer-copyright {
+            color: #999999;
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+    <div class="email-wrapper">
+        <div class="email-container">
+            <div class="email-header">
+                <h1>Task Manager</h1>
+            </div>
+            <div class="email-body">
+                <h2 class="greeting">Welcome, <span th:text="${firstName}">User</span>!</h2>
+                <p class="message">
+                    Thank you for joining <strong th:text="${applicationName}">Task Manager</strong>! 
+                    Your account has been successfully created and you're ready to start managing your projects and tasks.
+                </p>
+                <p class="message">Here's what you can do with Task Manager:</p>
+                
+                <div class="features-list">
+                    <div class="feature-item">
+                        <div class="feature-number">1</div>
+                        <div class="feature-content">
+                            <div class="feature-title">Create Projects</div>
+                            <div class="feature-description">Organize your work into projects and invite team members to collaborate.</div>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-number">2</div>
+                        <div class="feature-content">
+                            <div class="feature-title">Manage Tasks</div>
+                            <div class="feature-description">Create tasks, set priorities, assign team members, and track deadlines.</div>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-number">3</div>
+                        <div class="feature-content">
+                            <div class="feature-title">Stay Updated</div>
+                            <div class="feature-description">Receive real-time notifications and never miss an important update.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cta-container">
+                    <a th:href="${loginUrl}" class="cta-button">Get Started</a>
+                </div>
+            </div>
+            <div class="email-footer">
+                <p class="footer-text">If you have any questions, feel free to reply to this email.</p>
+                <p class="footer-copyright">&copy; 2026 <span th:text="${applicationName}">Task Manager</span>. All rights reserved.</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

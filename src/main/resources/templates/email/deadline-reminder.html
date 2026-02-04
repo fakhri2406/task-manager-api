@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Deadline Reminder</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background-color: #f4f7fa;
+            line-height: 1.6;
+        }
+
+        .email-wrapper {
+            width: 100%;
+            padding: 40px 0;
+        }
+
+        .email-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .email-header {
+            padding: 40px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .email-header h1 {
+            color: #ffffff;
+            font-size: 28px;
+            font-weight: 600;
+        }
+
+        .email-body {
+            padding: 40px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 8px 16px;
+            background-color: #ffebee;
+            color: #c62828;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .greeting {
+            font-size: 24px;
+            font-weight: 600;
+            color: #333333;
+            margin-bottom: 20px;
+        }
+
+        .message {
+            color: #666666;
+            font-size: 16px;
+            margin-bottom: 30px;
+        }
+
+        .task-card {
+            background-color: #fff8f8;
+            border: 2px solid #ffcdd2;
+            border-radius: 8px;
+            padding: 25px;
+            margin-bottom: 30px;
+        }
+
+        .task-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #333333;
+            margin-bottom: 20px;
+        }
+
+        .task-meta {
+            display: flex;
+            gap: 20px;
+            padding: 15px 0;
+        }
+
+        .meta-item {
+            flex: 1;
+        }
+
+        .field-label {
+            color: #999999;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .field-value {
+            color: #333333;
+            font-size: 15px;
+            margin-top: 5px;
+        }
+
+        .due-date {
+            color: #c62828;
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .status-todo {
+            display: inline-block;
+            padding: 4px 12px;
+            background-color: #e3f2fd;
+            color: #1565c0;
+            border-radius: 4px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .status-in-progress {
+            display: inline-block;
+            padding: 4px 12px;
+            background-color: #fff3e0;
+            color: #ef6c00;
+            border-radius: 4px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .priority-high {
+            display: inline-block;
+            padding: 4px 12px;
+            background-color: #ffebee;
+            color: #c62828;
+            border-radius: 4px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .priority-medium {
+            display: inline-block;
+            padding: 4px 12px;
+            background-color: #fff3e0;
+            color: #ef6c00;
+            border-radius: 4px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .priority-low {
+            display: inline-block;
+            padding: 4px 12px;
+            background-color: #e8f5e9;
+            color: #2e7d32;
+            border-radius: 4px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .task-field {
+            padding-top: 10px;
+            border-top: 1px solid #ffcdd2;
+        }
+
+        .project-name {
+            color: #667eea;
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .cta-container {
+            text-align: center;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 14px 40px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #ffffff;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        .email-footer {
+            padding: 30px 40px;
+            background-color: #f8f9fa;
+            text-align: center;
+        }
+
+        .footer-text {
+            color: #999999;
+            font-size: 13px;
+            margin-bottom: 10px;
+        }
+
+        .footer-copyright {
+            color: #999999;
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+    <div class="email-wrapper">
+        <div class="email-container">
+            <div class="email-header">
+                <h1>Task Manager</h1>
+            </div>
+            <div class="email-body">
+                <span class="badge">DEADLINE REMINDER</span>
+                <h2 class="greeting">Hello, <span th:text="${firstName}">User</span>!</h2>
+                <p class="message">
+                    This is a friendly reminder that you have a task due <strong>tomorrow</strong>. 
+                    Please make sure to complete it on time.
+                </p>
+
+                <div class="task-card">
+                    <h3 class="task-title" th:text="${taskTitle}">Task Title</h3>
+
+                    <div class="task-meta">
+                        <div class="meta-item">
+                            <div class="field-label">Due Date</div>
+                            <div class="field-value due-date" th:text="${dueDate}">Jan 15, 2026</div>
+                        </div>
+                        <div class="meta-item">
+                            <div class="field-label">Status</div>
+                            <div class="field-value">
+                                <span th:if="${status == 'TODO'}" class="status-todo">TO DO</span>
+                                <span th:if="${status == 'IN_PROGRESS'}" class="status-in-progress">IN PROGRESS</span>
+                            </div>
+                        </div>
+                        <div class="meta-item">
+                            <div class="field-label">Priority</div>
+                            <div class="field-value">
+                                <span th:if="${priority == 'HIGH'}" class="priority-high">HIGH</span>
+                                <span th:if="${priority == 'MEDIUM'}" class="priority-medium">MEDIUM</span>
+                                <span th:if="${priority == 'LOW'}" class="priority-low">LOW</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="task-field">
+                        <div class="field-label">Project</div>
+                        <div class="field-value project-name" th:text="${projectName}">Project Name</div>
+                    </div>
+                </div>
+
+                <div class="cta-container">
+                    <a th:href="${taskUrl}" class="cta-button">Complete Task Now</a>
+                </div>
+            </div>
+            <div class="email-footer">
+                <p class="footer-text">You received this email because you have a task deadline approaching in <span th:text="${applicationName}">Task Manager</span>.</p>
+                <p class="footer-copyright">&copy; 2026 <span th:text="${applicationName}">Task Manager</span>. All rights reserved.</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
