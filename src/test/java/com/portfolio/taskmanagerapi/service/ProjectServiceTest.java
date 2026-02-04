@@ -1,22 +1,5 @@
 package com.portfolio.taskmanagerapi.service;
 
-import java.util.HashSet;
-import java.util.Optional;
-import java.util.UUID;
-
-import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.assertThatThrownBy;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.extension.ExtendWith;
-import static org.mockito.ArgumentMatchers.any;
-import org.mockito.InjectMocks;
-import org.mockito.Mock;
-import static org.mockito.Mockito.verify;
-import static org.mockito.Mockito.when;
-import org.mockito.junit.jupiter.MockitoExtension;
-
 import com.portfolio.taskmanagerapi.dto.request.CreateProjectRequest;
 import com.portfolio.taskmanagerapi.dto.response.ProjectResponse;
 import com.portfolio.taskmanagerapi.dto.response.UserSummaryResponse;
@@ -30,6 +13,23 @@ import com.portfolio.taskmanagerapi.mapper.UserMapper;
 import com.portfolio.taskmanagerapi.repository.ProjectMemberRepository;
 import com.portfolio.taskmanagerapi.repository.ProjectRepository;
 import com.portfolio.taskmanagerapi.service.impl.ProjectServiceImpl;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+
+import java.util.HashSet;
+import java.util.Optional;
+import java.util.UUID;
+
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
 class ProjectServiceTest {
@@ -62,39 +62,39 @@ class ProjectServiceTest {
         projectId = UUID.randomUUID();
 
         owner = User.builder()
-                .id(ownerId)
-                .email("owner@example.com")
-                .firstName("John")
-                .lastName("Doe")
-                .build();
+            .id(ownerId)
+            .email("owner@example.com")
+            .firstName("John")
+            .lastName("Doe")
+            .build();
 
         project = Project.builder()
-                .id(projectId)
-                .name("Test Project")
-                .description("Test Description")
-                .owner(owner)
-                .members(new HashSet<>())
-                .tasks(new HashSet<>())
-                .build();
+            .id(projectId)
+            .name("Test Project")
+            .description("Test Description")
+            .owner(owner)
+            .members(new HashSet<>())
+            .tasks(new HashSet<>())
+            .build();
     }
 
     @Test
     @DisplayName("Should create project successfully")
     void createProject_Success() {
         CreateProjectRequest request = CreateProjectRequest.builder()
-                .name("Test Project")
-                .description("Test Description")
-                .build();
+            .name("Test Project")
+            .description("Test Description")
+            .build();
 
         ProjectResponse expectedResponse = ProjectResponse.builder()
-                .id(projectId)
-                .name("Test Project")
-                .description("Test Description")
-                .owner(UserSummaryResponse.builder()
-                        .id(ownerId)
-                        .email("owner@example.com")
-                        .build())
-                .build();
+            .id(projectId)
+            .name("Test Project")
+            .description("Test Description")
+            .owner(UserSummaryResponse.builder()
+                .id(ownerId)
+                .email("owner@example.com")
+                .build())
+            .build();
 
         when(userService.findById(ownerId)).thenReturn(owner);
         when(projectMapper.toEntity(request)).thenReturn(project);
@@ -127,7 +127,7 @@ class ProjectServiceTest {
         when(projectRepository.findById(projectId)).thenReturn(Optional.empty());
 
         assertThatThrownBy(() -> projectService.findById(projectId))
-                .isInstanceOf(ResourceNotFoundException.class);
+            .isInstanceOf(ResourceNotFoundException.class);
     }
 
     @Test
@@ -147,6 +147,6 @@ class ProjectServiceTest {
         when(projectRepository.findById(projectId)).thenReturn(Optional.of(project));
 
         assertThatThrownBy(() -> projectService.deleteProject(projectId, otherUserId))
-                .isInstanceOf(ForbiddenException.class);
+            .isInstanceOf(ForbiddenException.class);
     }
 }

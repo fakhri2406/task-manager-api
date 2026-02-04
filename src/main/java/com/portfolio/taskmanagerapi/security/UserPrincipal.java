@@ -25,17 +25,17 @@ public class UserPrincipal implements UserDetails {
 
     public static UserPrincipal create(User user) {
         List<GrantedAuthority> authorities = user.getRoles().stream()
-                .map(role -> new SimpleGrantedAuthority("ROLE_" + role.getName()))
-                .collect(Collectors.toList());
+            .map(role -> new SimpleGrantedAuthority("ROLE_" + role.getName()))
+            .collect(Collectors.toList());
 
         return new UserPrincipal(
-                user.getId(),
-                user.getEmail(),
-                user.getPassword(),
-                user.getFirstName(),
-                user.getLastName(),
-                user.isEnabled(),
-                authorities
+            user.getId(),
+            user.getEmail(),
+            user.getPassword(),
+            user.getFirstName(),
+            user.getLastName(),
+            user.isEnabled(),
+            authorities
         );
     }
 

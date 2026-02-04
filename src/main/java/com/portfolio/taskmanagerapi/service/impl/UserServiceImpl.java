@@ -75,8 +75,8 @@ public class UserServiceImpl implements UserService {
     public PagedResponse<UserResponse> getAllUsers(Pageable pageable) {
         Page<User> users = userRepository.findAll(pageable);
         List<UserResponse> userResponses = users.getContent().stream()
-                .map(userMapper::toResponse)
-                .collect(Collectors.toList());
+            .map(userMapper::toResponse)
+            .toList();
         return PagedResponse.of(users, userResponses);
     }
 
@@ -105,21 +105,21 @@ public class UserServiceImpl implements UserService {
     public List<UserResponse> searchUsers(String query) {
         List<User> users = userRepository.searchUsers(query);
         return users.stream()
-                .map(userMapper::toResponse)
-                .collect(Collectors.toList());
+            .map(userMapper::toResponse)
+            .toList();
     }
 
     @Override
     @Transactional(readOnly = true)
     public User findById(UUID id) {
         return userRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("User", "id", id.toString()));
+            .orElseThrow(() -> new ResourceNotFoundException("User", "id", id.toString()));
     }
 
     @Override
     @Transactional(readOnly = true)
     public User findByEmail(String email) {
         return userRepository.findByEmail(email)
-                .orElseThrow(() -> new ResourceNotFoundException("User", "email", email));
+            .orElseThrow(() -> new ResourceNotFoundException("User", "email", email));
     }
 }

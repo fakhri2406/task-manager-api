@@ -1,9 +1,7 @@
 package com.portfolio.taskmanagerapi.websocket;
 
-import java.security.Principal;
-import java.util.Map;
-import java.util.concurrent.ConcurrentHashMap;
-
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.context.event.EventListener;
 import org.springframework.messaging.simp.SimpMessageHeaderAccessor;
 import org.springframework.messaging.simp.SimpMessagingTemplate;
@@ -11,8 +9,9 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.socket.messaging.SessionConnectedEvent;
 import org.springframework.web.socket.messaging.SessionDisconnectEvent;
 
-import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
+import java.security.Principal;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 
 @Slf4j
 @Component
@@ -53,8 +52,8 @@ public class WebSocketEventListener {
 
     private void broadcastOnlineStatus(String userId, boolean online) {
         Map<String, Object> payload = Map.of(
-                "userId", userId,
-                "online", online
+            "userId", userId,
+            "online", online
         );
         messagingTemplate.convertAndSend("/topic/presence", (Object) payload);
     }

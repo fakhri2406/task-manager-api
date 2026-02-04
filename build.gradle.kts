@@ -8,6 +8,13 @@ group = "com.portfolio"
 version = "0.0.1-SNAPSHOT"
 description = "Task Manager API"
 
+val jjwtVersion = "0.12.6"
+val mapstructVersion = "1.6.3"
+val springdocVersion = "2.8.4"
+val bucket4jVersion = "8.10.1"
+val dotenvVersion = "5.1.0"
+val lombokMapstructBindingVersion = "0.2.0"
+
 java {
     toolchain {
         languageVersion = JavaLanguageVersion.of(21)
@@ -37,18 +44,18 @@ dependencies {
 
     runtimeOnly("org.postgresql:postgresql")
 
-    implementation("io.jsonwebtoken:jjwt-api:0.12.6")
-    runtimeOnly("io.jsonwebtoken:jjwt-impl:0.12.6")
-    runtimeOnly("io.jsonwebtoken:jjwt-jackson:0.12.6")
+    implementation("io.jsonwebtoken:jjwt-api:$jjwtVersion")
+    runtimeOnly("io.jsonwebtoken:jjwt-impl:$jjwtVersion")
+    runtimeOnly("io.jsonwebtoken:jjwt-jackson:$jjwtVersion")
 
-    implementation("org.mapstruct:mapstruct:1.6.3")
-    annotationProcessor("org.mapstruct:mapstruct-processor:1.6.3")
-    annotationProcessor("org.projectlombok:lombok-mapstruct-binding:0.2.0")
+    implementation("org.mapstruct:mapstruct:$mapstructVersion")
+    annotationProcessor("org.mapstruct:mapstruct-processor:$mapstructVersion")
+    annotationProcessor("org.projectlombok:lombok-mapstruct-binding:$lombokMapstructBindingVersion")
 
-    implementation("org.springdoc:springdoc-openapi-starter-webmvc-ui:2.8.4")
-    implementation("com.bucket4j:bucket4j-core:8.10.1")
+    implementation("org.springdoc:springdoc-openapi-starter-webmvc-ui:$springdocVersion")
+    implementation("com.bucket4j:bucket4j-core:$bucket4jVersion")
 
-    implementation(platform("me.paulschwarz:spring-dotenv-bom:5.1.0"))
+    implementation(platform("me.paulschwarz:spring-dotenv-bom:$dotenvVersion"))
     runtimeOnly("me.paulschwarz:springboot4-dotenv")
 
     compileOnly("org.projectlombok:lombok")

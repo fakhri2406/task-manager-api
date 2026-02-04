@@ -70,7 +70,6 @@ app:
     allowed-origins: ${CORS_ORIGINS}
   rate-limit:
     capacity: ${RATE_LIMIT_CAPACITY}
-    refill-tokens: ${RATE_LIMIT_REFILL}
     refill-duration-seconds: ${RATE_LIMIT_DURATION}
 
 logging:

@@ -19,13 +19,7 @@ import org.springframework.data.domain.Sort;
 import org.springframework.data.web.PageableDefault;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PutMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 import java.util.UUID;
@@ -48,8 +42,8 @@ public class UserController {
     @PutMapping("/me")
     @Operation(summary = "Update current user profile")
     public ResponseEntity<UserResponse> updateProfile(
-            @CurrentUser UserPrincipal currentUser,
-            @Valid @RequestBody UpdateProfileRequest request) {
+        @CurrentUser UserPrincipal currentUser,
+        @Valid @RequestBody UpdateProfileRequest request) {
         UserResponse response = userService.updateProfile(currentUser.getId(), request);
         return ResponseEntity.ok(response);
     }
@@ -57,8 +51,8 @@ public class UserController {
     @PutMapping("/me/password")
     @Operation(summary = "Change current user password")
     public ResponseEntity<MessageResponse> updatePassword(
-            @CurrentUser UserPrincipal currentUser,
-            @Valid @RequestBody UpdatePasswordRequest request) {
+        @CurrentUser UserPrincipal currentUser,
+        @Valid @RequestBody UpdatePasswordRequest request) {
         userService.updatePassword(currentUser.getId(), request);
         return ResponseEntity.ok(MessageResponse.of("Password updated successfully"));
     }
@@ -67,7 +61,7 @@ public class UserController {
     @PreAuthorize("hasRole('ADMIN')")
     @Operation(summary = "Get all users (Admin only)")
     public ResponseEntity<PagedResponse<UserResponse>> getAllUsers(
-            @PageableDefault(size = 20, sort = "createdAt", direction = Sort.Direction.DESC) Pageable pageable) {
+        @PageableDefault(size = 20, sort = "createdAt", direction = Sort.Direction.DESC) Pageable pageable) {
         PagedResponse<UserResponse> response = userService.getAllUsers(pageable);
         return ResponseEntity.ok(response);
     }
@@ -84,8 +78,8 @@ public class UserController {
     @PreAuthorize("hasRole('ADMIN')")
     @Operation(summary = "Update user roles (Admin only)")
     public ResponseEntity<UserResponse> updateUserRoles(
-            @PathVariable UUID id,
-            @Valid @RequestBody UpdateUserRolesRequest request) {
+        @PathVariable UUID id,
+        @Valid @RequestBody UpdateUserRolesRequest request) {
         UserResponse response = userService.updateUserRoles(id, request);
         return ResponseEntity.ok(response);
     }

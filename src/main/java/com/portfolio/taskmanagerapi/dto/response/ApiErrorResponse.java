@@ -35,11 +35,11 @@ public class ApiErrorResponse {
 
     public static ApiErrorResponse of(int status, String error, String message, String path) {
         return ApiErrorResponse.builder()
-                .status(status)
-                .error(error)
-                .message(message)
-                .path(path)
-                .timestamp(LocalDateTime.now())
-                .build();
+            .status(status)
+            .error(error)
+            .message(message)
+            .path(path)
+            .timestamp(LocalDateTime.now())
+            .build();
     }
 }

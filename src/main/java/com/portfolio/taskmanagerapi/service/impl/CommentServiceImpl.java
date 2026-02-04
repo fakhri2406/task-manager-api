@@ -11,11 +11,7 @@ import com.portfolio.taskmanagerapi.exception.ForbiddenException;
 import com.portfolio.taskmanagerapi.exception.ResourceNotFoundException;
 import com.portfolio.taskmanagerapi.mapper.CommentMapper;
 import com.portfolio.taskmanagerapi.repository.CommentRepository;
-import com.portfolio.taskmanagerapi.service.CommentService;
-import com.portfolio.taskmanagerapi.service.NotificationService;
-import com.portfolio.taskmanagerapi.service.ProjectService;
-import com.portfolio.taskmanagerapi.service.TaskService;
-import com.portfolio.taskmanagerapi.service.UserService;
+import com.portfolio.taskmanagerapi.service.*;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
@@ -67,8 +63,8 @@ public class CommentServiceImpl implements CommentService {
 
         Page<Comment> comments = commentRepository.findByTaskIdWithAuthor(taskId, pageable);
         List<CommentResponse> commentResponses = comments.getContent().stream()
-                .map(commentMapper::toResponse)
-                .collect(Collectors.toList());
+            .map(commentMapper::toResponse)
+            .toList();
 
         return PagedResponse.of(comments, commentResponses);
     }
@@ -101,7 +97,7 @@ public class CommentServiceImpl implements CommentService {
 
     private Comment findById(UUID id) {
         return commentRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Comment", "id", id.toString()));
+            .orElseThrow(() -> new ResourceNotFoundException("Comment", "id", id.toString()));
     }
 
     private void validateCommentOwnership(Comment comment, UUID userId) {

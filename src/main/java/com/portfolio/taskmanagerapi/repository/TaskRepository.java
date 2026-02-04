@@ -21,19 +21,19 @@ public interface TaskRepository extends JpaRepository<Task, UUID>, JpaSpecificat
     Page<Task> findByProjectId(UUID projectId, Pageable pageable);
 
     @Query("SELECT t FROM Task t WHERE t.project.id = :projectId " +
-            "AND (:status IS NULL OR t.status = :status) " +
-            "AND (:priority IS NULL OR t.priority = :priority) " +
-            "AND (:assigneeId IS NULL OR t.assignee.id = :assigneeId) " +
-            "AND (:dueDateFrom IS NULL OR t.dueDate >= :dueDateFrom) " +
-            "AND (:dueDateTo IS NULL OR t.dueDate <= :dueDateTo)")
+        "AND (:status IS NULL OR t.status = :status) " +
+        "AND (:priority IS NULL OR t.priority = :priority) " +
+        "AND (:assigneeId IS NULL OR t.assignee.id = :assigneeId) " +
+        "AND (:dueDateFrom IS NULL OR t.dueDate >= :dueDateFrom) " +
+        "AND (:dueDateTo IS NULL OR t.dueDate <= :dueDateTo)")
     Page<Task> findByProjectIdWithFilters(
-            @Param("projectId") UUID projectId,
-            @Param("status") Status status,
-            @Param("priority") Priority priority,
-            @Param("assigneeId") UUID assigneeId,
-            @Param("dueDateFrom") LocalDate dueDateFrom,
-            @Param("dueDateTo") LocalDate dueDateTo,
-            Pageable pageable);
+        @Param("projectId") UUID projectId,
+        @Param("status") Status status,
+        @Param("priority") Priority priority,
+        @Param("assigneeId") UUID assigneeId,
+        @Param("dueDateFrom") LocalDate dueDateFrom,
+        @Param("dueDateTo") LocalDate dueDateTo,
+        Pageable pageable);
 
     @Query("SELECT t FROM Task t LEFT JOIN FETCH t.assignee LEFT JOIN FETCH t.createdBy WHERE t.id = :id")
     Optional<Task> findByIdWithDetails(@Param("id") UUID id);

@@ -1,16 +1,5 @@
 package com.portfolio.taskmanagerapi.service.impl;
 
-import java.time.LocalDateTime;
-import java.util.HashSet;
-import java.util.Set;
-
-import org.springframework.security.authentication.AuthenticationManager;
-import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
-import org.springframework.security.core.Authentication;
-import org.springframework.security.crypto.password.PasswordEncoder;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
-
 import com.portfolio.taskmanagerapi.dto.request.LoginRequest;
 import com.portfolio.taskmanagerapi.dto.request.RefreshTokenRequest;
 import com.portfolio.taskmanagerapi.dto.request.RegisterRequest;
@@ -29,9 +18,18 @@ import com.portfolio.taskmanagerapi.security.UserPrincipal;
 import com.portfolio.taskmanagerapi.service.AuthService;
 import com.portfolio.taskmanagerapi.service.EmailService;
 import com.portfolio.taskmanagerapi.service.RoleService;
-
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.time.LocalDateTime;
+import java.util.HashSet;
+import java.util.Set;
 
 @Slf4j
 @Service
@@ -60,13 +58,13 @@ public class AuthServiceImpl implements AuthService {
         roles.add(memberRole);
 
         User user = User.builder()
-                .email(request.getEmail())
-                .password(passwordEncoder.encode(request.getPassword()))
-                .firstName(request.getFirstName())
-                .lastName(request.getLastName())
-                .enabled(true)
-                .roles(roles)
-                .build();
+            .email(request.getEmail())
+            .password(passwordEncoder.encode(request.getPassword()))
+            .firstName(request.getFirstName())
+            .lastName(request.getLastName())
+            .enabled(true)
+            .roles(roles)
+            .build();
 
         user = userRepository.save(user);
         log.info("User registered successfully with id: {}", user.getId());
@@ -86,7 +84,7 @@ public class AuthServiceImpl implements AuthService {
         log.info("User login attempt with email: {}", request.getEmail());
 
         Authentication authentication = authenticationManager.authenticate(
-                new UsernamePasswordAuthenticationToken(request.getEmail(), request.getPassword())
+            new UsernamePasswordAuthenticationToken(request.getEmail(), request.getPassword())
         );
 
         UserPrincipal userPrincipal = (UserPrincipal) authentication.getPrincipal();
@@ -106,7 +104,7 @@ public class AuthServiceImpl implements AuthService {
         log.info("Refreshing access token");
 
         RefreshToken refreshToken = refreshTokenRepository.findByToken(request.getRefreshToken())
-                .orElseThrow(() -> new InvalidTokenException("Invalid refresh token"));
+            .orElseThrow(() -> new InvalidTokenException("Invalid refresh token"));
 
         if (refreshToken.isExpired()) {
             refreshTokenRepository.delete(refreshToken);
@@ -132,10 +130,10 @@ public class AuthServiceImpl implements AuthService {
         User user = userRepository.findById(userId).orElseThrow();
 
         RefreshToken refreshToken = RefreshToken.builder()
-                .token(jwtTokenProvider.generateRefreshToken())
-                .user(user)
-                .expiryDate(LocalDateTime.now().plusSeconds(jwtTokenProvider.getRefreshTokenExpiration() / 1000))
-                .build();
+            .token(jwtTokenProvider.generateRefreshToken())
+            .user(user)
+            .expiryDate(LocalDateTime.now().plusSeconds(jwtTokenProvider.getRefreshTokenExpiration() / 1000))
+            .build();
 
         refreshTokenRepository.save(refreshToken);
         return refreshToken.getToken();

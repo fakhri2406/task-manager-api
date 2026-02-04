@@ -14,11 +14,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.web.PageableDefault;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PutMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.Map;
 import java.util.UUID;
@@ -34,8 +30,8 @@ public class NotificationController {
     @GetMapping
     @Operation(summary = "Get notifications for current user")
     public ResponseEntity<PagedResponse<NotificationResponse>> getNotifications(
-            @CurrentUser UserPrincipal currentUser,
-            @PageableDefault(size = 20, sort = "createdAt", direction = Sort.Direction.DESC) Pageable pageable) {
+        @CurrentUser UserPrincipal currentUser,
+        @PageableDefault(size = 20, sort = "createdAt", direction = Sort.Direction.DESC) Pageable pageable) {
         PagedResponse<NotificationResponse> response = notificationService.getNotifications(currentUser.getId(), pageable);
         return ResponseEntity.ok(response);
     }
@@ -50,8 +46,8 @@ public class NotificationController {
     @PutMapping("/{id}/read")
     @Operation(summary = "Mark notification as read")
     public ResponseEntity<MessageResponse> markAsRead(
-            @CurrentUser UserPrincipal currentUser,
-            @PathVariable UUID id) {
+        @CurrentUser UserPrincipal currentUser,
+        @PathVariable UUID id) {
         notificationService.markAsRead(id, currentUser.getId());
         return ResponseEntity.ok(MessageResponse.of("Notification marked as read"));
     }

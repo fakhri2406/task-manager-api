@@ -1,7 +1,5 @@
 package com.portfolio.taskmanagerapi.config;
 
-import tools.jackson.databind.ObjectMapper;
-import tools.jackson.databind.json.JsonMapper;
 import com.portfolio.taskmanagerapi.dto.response.ApiErrorResponse;
 import io.github.bucket4j.Bucket;
 import io.github.bucket4j.ConsumptionProbe;
@@ -15,6 +13,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
+import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.json.JsonMapper;
 
 import java.io.IOException;
 
@@ -39,17 +39,17 @@ public class RateLimitFilter extends OncePerRequestFilter {
         } else {
             long waitForRefill = probe.getNanosToWaitForRefill() / 1_000_000_000;
             response.addHeader("X-Rate-Limit-Retry-After-Seconds", String.valueOf(waitForRefill));
-            
+
             log.warn("Rate limit exceeded for client: {}", clientKey);
-            
+
             response.setStatus(HttpStatus.TOO_MANY_REQUESTS.value());
             response.setContentType(MediaType.APPLICATION_JSON_VALUE);
 
             ApiErrorResponse errorResponse = ApiErrorResponse.of(
-                    HttpStatus.TOO_MANY_REQUESTS.value(),
-                    "Too Many Requests",
-                    "Rate limit exceeded. Please try again in " + waitForRefill + " seconds.",
-                    request.getRequestURI()
+                HttpStatus.TOO_MANY_REQUESTS.value(),
+                "Too Many Requests",
+                "Rate limit exceeded. Please try again in " + waitForRefill + " seconds.",
+                request.getRequestURI()
             );
 
             objectMapper.writeValue(response.getOutputStream(), errorResponse);
@@ -73,8 +73,8 @@ public class RateLimitFilter extends OncePerRequestFilter {
     protected boolean shouldNotFilter(HttpServletRequest request) {
         String path = request.getRequestURI();
         return path.startsWith("/swagger-ui") ||
-                path.startsWith("/api-docs") ||
-                path.startsWith("/ws") ||
-                path.startsWith("/actuator");
+            path.startsWith("/api-docs") ||
+            path.startsWith("/ws") ||
+            path.startsWith("/actuator");
     }
 }

@@ -54,30 +54,30 @@ class UserServiceTest {
     void setUp() {
         userId = UUID.randomUUID();
         Role memberRole = Role.builder()
-                .id(1L)
-                .name("MEMBER")
-                .build();
+            .id(1L)
+            .name("MEMBER")
+            .build();
 
         user = User.builder()
-                .id(userId)
-                .email("test@example.com")
-                .password("encodedPassword")
-                .firstName("John")
-                .lastName("Doe")
-                .enabled(true)
-                .roles(Set.of(memberRole))
-                .build();
+            .id(userId)
+            .email("test@example.com")
+            .password("encodedPassword")
+            .firstName("John")
+            .lastName("Doe")
+            .enabled(true)
+            .roles(Set.of(memberRole))
+            .build();
     }
 
     @Test
     @DisplayName("Should get current user successfully")
     void getCurrentUser_Success() {
         UserResponse expectedResponse = UserResponse.builder()
-                .id(userId)
-                .email("test@example.com")
-                .firstName("John")
-                .lastName("Doe")
-                .build();
+            .id(userId)
+            .email("test@example.com")
+            .firstName("John")
+            .lastName("Doe")
+            .build();
 
         when(userRepository.findById(userId)).thenReturn(Optional.of(user));
         when(userMapper.toResponse(user)).thenReturn(expectedResponse);
@@ -95,22 +95,22 @@ class UserServiceTest {
         when(userRepository.findById(userId)).thenReturn(Optional.empty());
 
         assertThatThrownBy(() -> userService.getCurrentUser(userId))
-                .isInstanceOf(ResourceNotFoundException.class);
+            .isInstanceOf(ResourceNotFoundException.class);
     }
 
     @Test
     @DisplayName("Should update profile successfully")
     void updateProfile_Success() {
         UpdateProfileRequest request = UpdateProfileRequest.builder()
-                .firstName("Jane")
-                .lastName("Smith")
-                .build();
+            .firstName("Jane")
+            .lastName("Smith")
+            .build();
 
         UserResponse expectedResponse = UserResponse.builder()
-                .id(userId)
-                .firstName("Jane")
-                .lastName("Smith")
-                .build();
+            .id(userId)
+            .firstName("Jane")
+            .lastName("Smith")
+            .build();
 
         when(userRepository.findById(userId)).thenReturn(Optional.of(user));
         when(userRepository.save(any(User.class))).thenReturn(user);
@@ -128,9 +128,9 @@ class UserServiceTest {
     @DisplayName("Should update password successfully")
     void updatePassword_Success() {
         UpdatePasswordRequest request = UpdatePasswordRequest.builder()
-                .currentPassword("password123")
-                .newPassword("newPassword123")
-                .build();
+            .currentPassword("password123")
+            .newPassword("newPassword123")
+            .build();
 
         when(userRepository.findById(userId)).thenReturn(Optional.of(user));
         when(passwordEncoder.matches("password123", "encodedPassword")).thenReturn(true);
@@ -145,14 +145,14 @@ class UserServiceTest {
     @DisplayName("Should throw exception when current password is incorrect")
     void updatePassword_WrongCurrentPassword() {
         UpdatePasswordRequest request = UpdatePasswordRequest.builder()
-                .currentPassword("wrongPassword")
-                .newPassword("newPassword123")
-                .build();
+            .currentPassword("wrongPassword")
+            .newPassword("newPassword123")
+            .build();
 
         when(userRepository.findById(userId)).thenReturn(Optional.of(user));
         when(passwordEncoder.matches(anyString(), anyString())).thenReturn(false);
 
         assertThatThrownBy(() -> userService.updatePassword(userId, request))
-                .isInstanceOf(InvalidRequestException.class);
+            .isInstanceOf(InvalidRequestException.class);
     }
 }

@@ -17,10 +17,10 @@ public class AuthResponse {
 
     public static AuthResponse of(String accessToken, String refreshToken, UserResponse user) {
         return AuthResponse.builder()
-                .accessToken(accessToken)
-                .refreshToken(refreshToken)
-                .tokenType("Bearer")
-                .user(user)
-                .build();
+            .accessToken(accessToken)
+            .refreshToken(refreshToken)
+            .tokenType("Bearer")
+            .user(user)
+            .build();
     }
 }

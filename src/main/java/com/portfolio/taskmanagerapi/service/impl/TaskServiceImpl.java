@@ -2,12 +2,9 @@ package com.portfolio.taskmanagerapi.service.impl;
 
 import com.portfolio.taskmanagerapi.dto.request.AssignTaskRequest;
 import com.portfolio.taskmanagerapi.dto.request.CreateTaskRequest;
+import com.portfolio.taskmanagerapi.dto.request.TaskFilterRequest;
 import com.portfolio.taskmanagerapi.dto.request.UpdateTaskRequest;
-import com.portfolio.taskmanagerapi.dto.response.CommentResponse;
-import com.portfolio.taskmanagerapi.dto.response.PagedResponse;
-import com.portfolio.taskmanagerapi.dto.response.TaskActivityResponse;
-import com.portfolio.taskmanagerapi.dto.response.TaskDetailResponse;
-import com.portfolio.taskmanagerapi.dto.response.TaskResponse;
+import com.portfolio.taskmanagerapi.dto.response.*;
 import com.portfolio.taskmanagerapi.entity.Project;
 import com.portfolio.taskmanagerapi.entity.Task;
 import com.portfolio.taskmanagerapi.entity.TaskActivity;
@@ -32,10 +29,8 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.time.LocalDate;
 import java.util.List;
 import java.util.UUID;
-import java.util.stream.Collectors;
 
 @Slf4j
 @Service
@@ -90,17 +85,21 @@ public class TaskServiceImpl implements TaskService {
 
     @Override
     @Transactional(readOnly = true)
-    public PagedResponse<TaskResponse> getTasks(UUID projectId, UUID userId, Status status, Priority priority,
-                                                 UUID assigneeId, LocalDate dueDateFrom, LocalDate dueDateTo,
-                                                 Pageable pageable) {
-        projectService.validateUserAccess(projectId, userId);
+    public PagedResponse<TaskResponse> getTasks(TaskFilterRequest filter, UUID userId, Pageable pageable) {
+        projectService.validateUserAccess(filter.getProjectId(), userId);
 
         Page<Task> tasks = taskRepository.findByProjectIdWithFilters(
-                projectId, status, priority, assigneeId, dueDateFrom, dueDateTo, pageable);
+            filter.getProjectId(),
+            filter.getStatus(),
+            filter.getPriority(),
+            filter.getAssigneeId(),
+            filter.getDueDateFrom(),
+            filter.getDueDateTo(),
+            pageable);
 
         List<TaskResponse> taskResponses = tasks.getContent().stream()
-                .map(taskMapper::toResponse)
-                .collect(Collectors.toList());
+            .map(taskMapper::toResponse)
+            .toList();
 
         return PagedResponse.of(tasks, taskResponses);
     }
@@ -114,10 +113,10 @@ public class TaskServiceImpl implements TaskService {
         TaskDetailResponse response = taskMapper.toDetailResponse(task);
 
         List<CommentResponse> recentComments = commentRepository
-                .findByTaskIdWithAuthor(taskId, PageRequest.of(0, 5))
-                .getContent().stream()
-                .map(commentMapper::toResponse)
-                .collect(Collectors.toList());
+            .findByTaskIdWithAuthor(taskId, PageRequest.of(0, 5))
+            .getContent().stream()
+            .map(commentMapper::toResponse)
+            .toList();
         response.setRecentComments(recentComments);
 
         return response;
@@ -155,8 +154,8 @@ public class TaskServiceImpl implements TaskService {
             if (previousAssignee == null || !previousAssignee.getId().equals(newAssignee.getId())) {
                 task.setAssignee(newAssignee);
                 recordActivity(task, user, "ASSIGNEE_CHANGED",
-                        previousAssignee != null ? previousAssignee.getFullName() : "Unassigned",
-                        newAssignee.getFullName());
+                    previousAssignee != null ? previousAssignee.getFullName() : "Unassigned",
+                    newAssignee.getFullName());
                 notificationService.notifyTaskAssigned(task, newAssignee);
             }
         } else {
@@ -200,8 +199,8 @@ public class TaskServiceImpl implements TaskService {
         task.setAssignee(newAssignee);
 
         recordActivity(task, user, "ASSIGNEE_CHANGED",
-                previousAssignee != null ? previousAssignee.getFullName() : "Unassigned",
-                newAssignee != null ? newAssignee.getFullName() : "Unassigned");
+            previousAssignee != null ? previousAssignee.getFullName() : "Unassigned",
+            newAssignee != null ? newAssignee.getFullName() : "Unassigned");
 
         task = taskRepository.save(task);
 
@@ -220,8 +219,8 @@ public class TaskServiceImpl implements TaskService {
 
         Page<TaskActivity> activities = taskActivityRepository.findByTaskIdWithUser(taskId, pageable);
         List<TaskActivityResponse> activityResponses = activities.getContent().stream()
-                .map(taskMapper::toActivityResponse)
-                .collect(Collectors.toList());
+            .map(taskMapper::toActivityResponse)
+            .toList();
 
         return PagedResponse.of(activities, activityResponses);
     }
@@ -230,17 +229,17 @@ public class TaskServiceImpl implements TaskService {
     @Transactional(readOnly = true)
     public Task findById(UUID id) {
         return taskRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Task", "id", id.toString()));
+            .orElseThrow(() -> new ResourceNotFoundException("Task", "id", id.toString()));
     }
 
     private void recordActivity(Task task, User user, String action, String oldValue, String newValue) {
         TaskActivity activity = TaskActivity.builder()
-                .task(task)
-                .user(user)
-                .action(action)
-                .oldValue(oldValue)
-                .newValue(newValue)
-                .build();
+            .task(task)
+            .user(user)
+            .action(action)
+            .oldValue(oldValue)
+            .newValue(newValue)
+            .build();
         taskActivityRepository.save(activity);
     }
 }

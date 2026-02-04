@@ -14,14 +14,14 @@ import java.util.UUID;
 @Repository
 public interface ProjectRepository extends JpaRepository<Project, UUID> {
     @Query("SELECT p FROM Project p WHERE p.owner.id = :userId OR EXISTS " +
-            "(SELECT pm FROM ProjectMember pm WHERE pm.project = p AND pm.user.id = :userId)")
+        "(SELECT pm FROM ProjectMember pm WHERE pm.project = p AND pm.user.id = :userId)")
     Page<Project> findByUserId(@Param("userId") UUID userId, Pageable pageable);
 
     @Query("SELECT p FROM Project p LEFT JOIN FETCH p.members WHERE p.id = :id")
     Optional<Project> findByIdWithMembers(@Param("id") UUID id);
 
     @Query("SELECT CASE WHEN COUNT(p) > 0 THEN true ELSE false END FROM Project p " +
-            "WHERE p.id = :projectId AND (p.owner.id = :userId OR EXISTS " +
-            "(SELECT pm FROM ProjectMember pm WHERE pm.project.id = :projectId AND pm.user.id = :userId))")
+        "WHERE p.id = :projectId AND (p.owner.id = :userId OR EXISTS " +
+        "(SELECT pm FROM ProjectMember pm WHERE pm.project.id = :projectId AND pm.user.id = :userId))")
     boolean isUserMemberOfProject(@Param("projectId") UUID projectId, @Param("userId") UUID userId);
 }

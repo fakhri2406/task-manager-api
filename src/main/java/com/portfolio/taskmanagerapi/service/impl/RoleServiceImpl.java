@@ -27,15 +27,15 @@ public class RoleServiceImpl implements RoleService {
     @Transactional(readOnly = true)
     public List<RoleResponse> getAllRoles() {
         return roleRepository.findAll().stream()
-                .map(roleMapper::toResponse)
-                .collect(Collectors.toList());
+            .map(roleMapper::toResponse)
+            .toList();
     }
 
     @Override
     @Transactional(readOnly = true)
     public Role findByName(String name) {
         return roleRepository.findByName(name)
-                .orElseThrow(() -> new ResourceNotFoundException("Role", "name", name));
+            .orElseThrow(() -> new ResourceNotFoundException("Role", "name", name));
     }
 
     @Override
@@ -63,9 +63,9 @@ public class RoleServiceImpl implements RoleService {
     private void createRoleIfNotExists(String name, String description) {
         if (!roleRepository.existsByName(name)) {
             Role role = Role.builder()
-                    .name(name)
-                    .description(description)
-                    .build();
+                .name(name)
+                .description(description)
+                .build();
             roleRepository.save(role);
             log.info("Created role: {}", name);
         }

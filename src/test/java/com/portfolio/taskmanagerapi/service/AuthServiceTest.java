@@ -33,9 +33,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyString;
-import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.verify;
-import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
 class AuthServiceTest {
@@ -74,32 +72,32 @@ class AuthServiceTest {
     @BeforeEach
     void setUp() {
         registerRequest = RegisterRequest.builder()
-                .email("test@example.com")
-                .password("password123")
-                .firstName("John")
-                .lastName("Doe")
-                .build();
+            .email("test@example.com")
+            .password("password123")
+            .firstName("John")
+            .lastName("Doe")
+            .build();
 
         loginRequest = LoginRequest.builder()
-                .email("test@example.com")
-                .password("password123")
-                .build();
+            .email("test@example.com")
+            .password("password123")
+            .build();
 
         memberRole = Role.builder()
-                .id(1L)
-                .name("MEMBER")
-                .description("Regular member")
-                .build();
+            .id(1L)
+            .name("MEMBER")
+            .description("Regular member")
+            .build();
 
         user = User.builder()
-                .id(UUID.randomUUID())
-                .email("test@example.com")
-                .password("encodedPassword")
-                .firstName("John")
-                .lastName("Doe")
-                .enabled(true)
-                .roles(Set.of(memberRole))
-                .build();
+            .id(UUID.randomUUID())
+            .email("test@example.com")
+            .password("encodedPassword")
+            .firstName("John")
+            .lastName("Doe")
+            .enabled(true)
+            .roles(Set.of(memberRole))
+            .build();
     }
 
     @Test
@@ -110,12 +108,12 @@ class AuthServiceTest {
         when(passwordEncoder.encode(anyString())).thenReturn("encodedPassword");
         when(userRepository.save(any(User.class))).thenReturn(user);
         when(userMapper.toResponse(any(User.class))).thenReturn(
-                UserResponse.builder()
-                        .id(user.getId())
-                        .email(user.getEmail())
-                        .firstName(user.getFirstName())
-                        .lastName(user.getLastName())
-                        .build()
+            UserResponse.builder()
+                .id(user.getId())
+                .email(user.getEmail())
+                .firstName(user.getFirstName())
+                .lastName(user.getLastName())
+                .build()
         );
 
         UserResponse result = authService.register(registerRequest);
@@ -131,7 +129,7 @@ class AuthServiceTest {
         when(userRepository.existsByEmail(anyString())).thenReturn(true);
 
         assertThatThrownBy(() -> authService.register(registerRequest))
-                .isInstanceOf(DuplicateResourceException.class);
+            .isInstanceOf(DuplicateResourceException.class);
     }
 
     @Test
@@ -141,17 +139,17 @@ class AuthServiceTest {
         UserPrincipal userPrincipal = UserPrincipal.create(user);
 
         when(authenticationManager.authenticate(any(UsernamePasswordAuthenticationToken.class)))
-                .thenReturn(authentication);
+            .thenReturn(authentication);
         when(authentication.getPrincipal()).thenReturn(userPrincipal);
         when(jwtTokenProvider.generateAccessToken(any(UserPrincipal.class))).thenReturn("accessToken");
         when(jwtTokenProvider.generateRefreshToken()).thenReturn("refreshToken");
         when(jwtTokenProvider.getRefreshTokenExpiration()).thenReturn(604800000L);
         when(userRepository.findById(any(UUID.class))).thenReturn(Optional.of(user));
         when(userMapper.toResponse(any(User.class))).thenReturn(
-                UserResponse.builder()
-                        .id(user.getId())
-                        .email(user.getEmail())
-                        .build()
+            UserResponse.builder()
+                .id(user.getId())
+                .email(user.getEmail())
+                .build()
         );
 
         AuthResponse result = authService.login(loginRequest);

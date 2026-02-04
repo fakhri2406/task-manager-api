@@ -51,11 +51,11 @@ public class DataInitializer implements CommandLineRunner {
         }
 
         Role adminRole = roleRepository.findByName("ADMIN")
-                .orElseThrow(() -> new RuntimeException("Admin role not found"));
+            .orElseThrow(() -> new RuntimeException("Admin role not found"));
         Role managerRole = roleRepository.findByName("MANAGER")
-                .orElseThrow(() -> new RuntimeException("Manager role not found"));
+            .orElseThrow(() -> new RuntimeException("Manager role not found"));
         Role memberRole = roleRepository.findByName("MEMBER")
-                .orElseThrow(() -> new RuntimeException("Member role not found"));
+            .orElseThrow(() -> new RuntimeException("Member role not found"));
 
         Set<Role> roles = new HashSet<>();
         roles.add(adminRole);
@@ -63,13 +63,13 @@ public class DataInitializer implements CommandLineRunner {
         roles.add(memberRole);
 
         User admin = User.builder()
-                .email(adminEmail)
-                .password(passwordEncoder.encode(adminPassword))
-                .firstName(adminFirstName)
-                .lastName(adminLastName)
-                .enabled(true)
-                .roles(roles)
-                .build();
+            .email(adminEmail)
+            .password(passwordEncoder.encode(adminPassword))
+            .firstName(adminFirstName)
+            .lastName(adminLastName)
+            .enabled(true)
+            .roles(roles)
+            .build();
 
         userRepository.save(admin);
         log.info("Default admin user created: {}", adminEmail);

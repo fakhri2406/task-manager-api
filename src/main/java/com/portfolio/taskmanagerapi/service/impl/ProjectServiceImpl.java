@@ -53,9 +53,9 @@ public class ProjectServiceImpl implements ProjectService {
         project = projectRepository.save(project);
 
         ProjectMember ownerMember = ProjectMember.builder()
-                .project(project)
-                .user(owner)
-                .build();
+            .project(project)
+            .user(owner)
+            .build();
         projectMemberRepository.save(ownerMember);
 
         log.info("Project created with id: {}", project.getId());
@@ -67,8 +67,8 @@ public class ProjectServiceImpl implements ProjectService {
     public PagedResponse<ProjectResponse> getProjects(UUID userId, Pageable pageable) {
         Page<Project> projects = projectRepository.findByUserId(userId, pageable);
         List<ProjectResponse> projectResponses = projects.getContent().stream()
-                .map(projectMapper::toResponse)
-                .collect(Collectors.toList());
+            .map(projectMapper::toResponse)
+            .toList();
         return PagedResponse.of(projects, projectResponses);
     }
 
@@ -78,12 +78,12 @@ public class ProjectServiceImpl implements ProjectService {
         validateUserAccess(id, userId);
 
         Project project = projectRepository.findByIdWithMembers(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Project", "id", id.toString()));
+            .orElseThrow(() -> new ResourceNotFoundException("Project", "id", id.toString()));
 
         ProjectDetailResponse response = projectMapper.toDetailResponse(project);
         List<MemberResponse> members = projectMemberRepository.findByProjectIdWithUser(id).stream()
-                .map(userMapper::toMemberResponse)
-                .collect(Collectors.toList());
+            .map(userMapper::toMemberResponse)
+            .toList();
         response.setMembers(members);
 
         return response;
@@ -131,9 +131,9 @@ public class ProjectServiceImpl implements ProjectService {
         User user = userService.findById(request.getUserId());
 
         ProjectMember member = ProjectMember.builder()
-                .project(project)
-                .user(user)
-                .build();
+            .project(project)
+            .user(user)
+            .build();
         member = projectMemberRepository.save(member);
 
         return userMapper.toMemberResponse(member);
@@ -160,15 +160,15 @@ public class ProjectServiceImpl implements ProjectService {
         validateUserAccess(projectId, userId);
 
         return projectMemberRepository.findByProjectIdWithUser(projectId).stream()
-                .map(userMapper::toMemberResponse)
-                .collect(Collectors.toList());
+            .map(userMapper::toMemberResponse)
+            .toList();
     }
 
     @Override
     @Transactional(readOnly = true)
     public Project findById(UUID id) {
         return projectRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Project", "id", id.toString()));
+            .orElseThrow(() -> new ResourceNotFoundException("Project", "id", id.toString()));
     }
 
     @Override

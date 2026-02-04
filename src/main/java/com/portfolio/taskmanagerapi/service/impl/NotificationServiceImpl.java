@@ -19,7 +19,6 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.UUID;
-import java.util.stream.Collectors;
 
 @Slf4j
 @Service
@@ -34,8 +33,8 @@ public class NotificationServiceImpl implements NotificationService {
     public PagedResponse<NotificationResponse> getNotifications(UUID userId, Pageable pageable) {
         Page<Notification> notifications = notificationRepository.findByUserIdOrderByCreatedAtDesc(userId, pageable);
         List<NotificationResponse> notificationResponses = notifications.getContent().stream()
-                .map(notificationMapper::toResponse)
-                .collect(Collectors.toList());
+            .map(notificationMapper::toResponse)
+            .toList();
         return PagedResponse.of(notifications, notificationResponses);
     }
 
@@ -61,13 +60,13 @@ public class NotificationServiceImpl implements NotificationService {
     @Transactional
     public void createNotification(User user, NotificationType type, String title, String message, String referenceId) {
         Notification notification = Notification.builder()
-                .user(user)
-                .type(type)
-                .title(title)
-                .message(message)
-                .referenceId(referenceId)
-                .read(false)
-                .build();
+            .user(user)
+            .type(type)
+            .title(title)
+            .message(message)
+            .referenceId(referenceId)
+            .read(false)
+            .build();
 
         notification = notificationRepository.save(notification);
         NotificationResponse response = notificationMapper.toResponse(notification);
@@ -103,7 +102,7 @@ public class NotificationServiceImpl implements NotificationService {
         }
 
         if (!task.getCreatedBy().getId().equals(commenter.getId()) &&
-                (task.getAssignee() == null || !task.getCreatedBy().getId().equals(task.getAssignee().getId()))) {
+            (task.getAssignee() == null || !task.getCreatedBy().getId().equals(task.getAssignee().getId()))) {
             String title = "New Comment";
             String message = String.format("%s commented on task: %s", commenter.getFullName(), task.getTitle());
             createNotification(task.getCreatedBy(), NotificationType.TASK_COMMENTED, title, message, task.getId().toString());

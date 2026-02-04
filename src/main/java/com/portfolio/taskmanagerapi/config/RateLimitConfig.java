@@ -2,7 +2,6 @@ package com.portfolio.taskmanagerapi.config;
 
 import io.github.bucket4j.Bandwidth;
 import io.github.bucket4j.Bucket;
-import io.github.bucket4j.Refill;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Configuration;
 
@@ -15,9 +14,6 @@ public class RateLimitConfig {
     @Value("${app.rate-limit.capacity}")
     private int capacity;
 
-    @Value("${app.rate-limit.refill-tokens}")
-    private int refillTokens;
-
     @Value("${app.rate-limit.refill-duration-seconds}")
     private int refillDurationSeconds;
 
@@ -28,10 +24,10 @@ public class RateLimitConfig {
     }
 
     private Bucket createNewBucket(String key) {
-        Bandwidth limit = Bandwidth.classic(
-                capacity,
-                Refill.greedy(refillTokens, Duration.ofSeconds(refillDurationSeconds))
-        );
+        Bandwidth limit = Bandwidth.builder()
+            .capacity(capacity)
+            .refillGreedy(capacity, Duration.ofSeconds(refillDurationSeconds))
+            .build();
         return Bucket.builder().addLimit(limit).build();
     }
 }

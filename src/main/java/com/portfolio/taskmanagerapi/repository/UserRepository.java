@@ -20,7 +20,7 @@ public interface UserRepository extends JpaRepository<User, UUID> {
     List<User> findByProjectId(@Param("projectId") UUID projectId);
 
     @Query("SELECT u FROM User u WHERE LOWER(u.email) LIKE LOWER(CONCAT('%', :search, '%')) " +
-            "OR LOWER(u.firstName) LIKE LOWER(CONCAT('%', :search, '%')) " +
-            "OR LOWER(u.lastName) LIKE LOWER(CONCAT('%', :search, '%'))")
+        "OR LOWER(u.firstName) LIKE LOWER(CONCAT('%', :search, '%')) " +
+        "OR LOWER(u.lastName) LIKE LOWER(CONCAT('%', :search, '%'))")
     List<User> searchUsers(@Param("search") String search);
 }
